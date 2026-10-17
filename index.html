@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="gh-build" content="20261003T194735Z">
+<meta name="gh-build" content="20261017T195553Z">
 <title>Michael Galluppo · Building AI in Los Angeles</title>
 <meta name="description" content="Michael Galluppo builds AI in Los Angeles. Studios, streaming, and live broadcast at Apple, Amazon MGM Studios, Fox, NBC, and MLB Advanced Media. Founder & CEO of OLY.AI.">
 <link rel="canonical" href="https://www.galluppo.com/">
@@ -314,6 +314,22 @@ section{position:relative;overflow:clip;padding-block:clamp(56px,10vh,110px) 0}
 .nanite{animation:drift 5s linear infinite;animation-delay:var(--d)}
 @keyframes drift{0%{transform:translateY(0);opacity:0}20%{opacity:1}100%{transform:translateY(-80px);opacity:0}}
 
+/* ============ TICKER: current thinking, fed by /ticker.json ============ */
+.ticker{position:relative;z-index:2;display:flex;align-items:stretch;border-block:1px solid var(--line);background:rgba(var(--surf2-rgb),.72);backdrop-filter:blur(6px)}
+.tk-lbl{flex:none;display:flex;align-items:center;gap:10px;padding:0 18px 0 var(--gutter);color:var(--amber);border-right:1px solid var(--line);white-space:nowrap}
+.tk-lbl i{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor;animation:pulse 2.4s ease-in-out infinite}
+.tk-view{flex:1;min-width:0;overflow:hidden;-webkit-mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tk-track{display:flex;width:max-content;animation:tk var(--tk-dur,60s) linear infinite}
+.ticker:hover .tk-track,.ticker:focus-within .tk-track{animation-play-state:paused}
+@keyframes tk{to{transform:translateX(-50%)}}
+.tk-item{display:inline-flex;align-items:baseline;gap:12px;padding:13px 28px;white-space:nowrap;text-decoration:none;color:var(--bone);font-size:.95rem;font-weight:300;border-right:1px solid var(--line);transition:color .3s}
+.tk-item:hover{color:var(--amber)}
+.tk-topic{color:var(--lilac)}
+.tk-date{color:var(--dim)}
+.tk-item .arr{color:var(--dim);font-size:.85em}
+@media (max-width:680px){.tk-lbl span{display:none}.tk-lbl{padding-right:12px}}
+@media (prefers-reduced-motion:reduce){.tk-view{overflow-x:auto}.tk-track{animation:none}.tk-track [aria-hidden]{display:none}}
+
 footer{position:relative;z-index:1;padding-block:60px 44px}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--dim)}
 
@@ -426,6 +442,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     </div>
   </div>
 </header>
+
+<!-- ============ TICKER ============ -->
+<aside class="ticker" id="ticker" aria-label="Current thinking">
+  <p class="tk-lbl mono" style="margin:0"><i aria-hidden="true"></i><span>On my mind</span></p>
+  <div class="tk-view"><div class="tk-track" id="tkTrack"></div></div>
+</aside>
 
 <!-- ============ TIMELINE ============ -->
 <section id="timeline-s">
@@ -1065,6 +1087,39 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   for (let i = 0; i < 14; i++) el('circle', { class: 'nanite', cx: 70 + ((i * 53) % 180), cy: 70 + ((i * 29) % 40), r: i % 3 ? 1.2 : 1.8, fill: i % 2 ? '#F2A65A' : '#F2E9DB', style: `--d:${(i * .37) % 5}s` }, nn);
   let ver = 10; const cv = $('catVer');
   if (!reduce) setInterval(() => { ver += 1 + Math.floor(Math.random() * 3); cv.textContent = 'fw v' + (ver / 10).toFixed(1); if (ver > 99) ver = 10; }, 1400);
+
+  /* ---------- ticker: current thinking from /ticker.json (seed shown if the feed can't load) ---------- */
+  const TK_SEED = [
+    { date: '2024-10-01', topic: 'AI safety', text: "TL;DR of Dario Amodei's Machines of Loving Grace: what goes right if we get AI right", url: 'https://www.linkedin.com/pulse/tldr-dario-amodeis-machines-loving-grace-michael-galluppo--9goxc' },
+    { date: '2024-07-01', topic: 'AI safety', text: 'AI Safety for Normies: why this may be the most important century for humans', url: 'https://www.linkedin.com/pulse/ai-safety-normies-most-important-century-human-michael-galluppo--jdsxc' },
+  ];
+  const tkTrack = $('tkTrack'), tkFmt = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+  function renderTicker(items) {
+    items = items.filter(i => i && i.text).sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 14);
+    if (!items.length) return;
+    tkTrack.textContent = '';
+    for (let copy = 0; copy < 2; copy++) {          // two copies so the loop is seamless
+      const grp = document.createElement('div'); grp.style.display = 'flex';
+      if (copy) grp.setAttribute('aria-hidden', 'true');
+      for (const it of items) {
+        const a = document.createElement(it.url ? 'a' : 'span'); a.className = 'tk-item';
+        if (it.url) { a.href = it.url; a.target = '_blank'; a.rel = 'noopener'; if (copy) a.tabIndex = -1; }
+        const t = document.createElement('span'); t.className = 'tk-topic mono'; t.textContent = it.topic || 'Note';
+        const d = document.createElement('span'); d.className = 'tk-date mono'; d.textContent = it.date ? tkFmt.format(new Date(it.date + 'T00:00:00Z')) : '';
+        const x = document.createElement('span'); x.textContent = it.text;
+        a.append(t, d, x);
+        if (it.url) { const r = document.createElement('span'); r.className = 'arr'; r.textContent = '↗'; a.append(r); }
+        grp.append(a);
+      }
+      tkTrack.append(grp);
+    }
+    requestAnimationFrame(() => tkTrack.style.setProperty('--tk-dur', Math.max(30, tkTrack.scrollWidth / 2 / 45) + 's'));
+  }
+  renderTicker(TK_SEED);
+  fetch('https://www.galluppo.com/ticker.json', { cache: 'no-cache' })
+    .then(r => r.ok ? r.json() : Promise.reject(r.status))
+    .then(j => renderTicker(j.items || []))
+    .catch(() => {});
 
   /* ---------- sun / moon mode ---------- */
   const root = document.documentElement, bSun = $('modeSun'), bMoon = $('modeMoon');
