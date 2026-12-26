@@ -17,7 +17,7 @@
 <script>try{if(localStorage.getItem('gh-mode')==='moon')document.documentElement.dataset.mode='moon'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Inter:opsz,wght@14..32,600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300..700&display=swap">
 <style>
 /* Layout: a prestige title card over a live, parallax LA horizon; portrait backlit by the real sun; then infographics, a 12-col HUD bento, and a sci-fi "required reading" reel */
 :root{
@@ -31,9 +31,9 @@
   --line:rgba(var(--bone-rgb),.085); --line-2:rgba(var(--bone-rgb),.17);
   --photo:sepia(.28) saturate(1.08) contrast(1.06) brightness(.96);
 
-  --f-display:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,serif;
-  --f-body:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;
-  --f-mono:"Geist Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --f-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
+  --f-mono:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;
 
   --gutter:clamp(16px,4vw,56px); --max:1320px;
   --ease:cubic-bezier(.2,.7,.1,1);
@@ -361,6 +361,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
   .draw{stroke-dashoffset:0}.dot{fill:var(--amber)}.grow{transform:none}.needle{transform:rotate(-57.6deg)}
   .write{stroke-dashoffset:0}.nanite{opacity:.6}
 }
+/* ============ APPLE-STYLE TYPE ============ */
+.mark,.shead h2,.cell h3,.numbers .big,.c-phil blockquote,.sunstats dd,.clink span:first-child,.tenets h4{font-weight:600;letter-spacing:-.03em}
+.mark em,.credit,.ghost,.shead h2 em,.c-phil blockquote em,.sunstats dd.ph,.tenets h4{font-style:normal}
+.mono{letter-spacing:.06em}
+.credit{font-weight:500;letter-spacing:-.025em;font-size:clamp(1.6rem,3.2vw,2.7rem)}
+.ghost{font-weight:700;letter-spacing:-.04em}
+.shead h2{font-size:clamp(2rem,4vw,3.5rem);line-height:1.06}
+.cell h3{font-size:clamp(1.6rem,2.2vw,2.1rem);line-height:1.1}
+.c-now h3{font-size:clamp(2.6rem,5vw,4.4rem)}
+.char h3{font-size:clamp(1.8rem,2.4vw,2.2rem)}
+.cell h3 small{font-weight:400}
+.c-phil blockquote{font-size:clamp(1.9rem,3.6vw,3.3rem);line-height:1.1}
+.tenets h4{font-size:1.2rem;line-height:1.2}
+.numbers .big{font-size:clamp(2.6rem,3.8vw,3.6rem)}
+.viz .strong{font-weight:600;font-size:19px}
 </style>
 </head>
 <body>
@@ -933,7 +948,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     // HUD rules + azimuth scale
     hx.strokeStyle = C(K.bone, .05); hx.lineWidth = 1;
     for (let k = 1; k < 7; k++) { const y = Math.round(hy * k / 7) + .5; hx.beginPath(); hx.moveTo(0, y); hx.lineTo(w, y); hx.stroke(); }
-    hx.font = '500 9px "Geist Mono", ui-monospace, monospace'; hx.textAlign = 'center';
+    hx.font = '500 9px -apple-system, BlinkMacSystemFont, "Inter", sans-serif'; hx.textAlign = 'center';
     for (let x = 0, k = 0; x < w; x += 24, k++) {
       const major = k % 5 === 0; hx.fillStyle = C(K.bone, major ? .34 : .16);
       hx.fillRect(Math.round(x), hy - 30 - (major ? 8 : 4), 1, major ? 8 : 4);
