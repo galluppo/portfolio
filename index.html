@@ -17,7 +17,7 @@
 <script>try{if(localStorage.getItem('gh-mode')==='moon')document.documentElement.dataset.mode='moon'}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&family=Inter:opsz,wght@14..32,600&display=swap">
 <style>
 /* Layout: a prestige title card over a live, parallax LA horizon; portrait backlit by the real sun; then infographics, a 12-col HUD bento, and a sci-fi "required reading" reel */
 :root{
@@ -97,11 +97,11 @@ body,.cell,.chips span,.clink{transition:background-color .6s,color .6s,border-c
 .hero-copy{min-width:0}
 .coord{color:var(--amber);display:flex;align-items:center;gap:12px;margin:0 0 clamp(18px,3vh,30px)}
 .coord::before{content:"";width:28px;height:1px;background:currentColor}
-.name{font-family:var(--f-display);font-weight:400;margin:0;font-size:clamp(4rem,12.2vw,12rem);line-height:.84;letter-spacing:-.025em}
-.name span{display:block;background:linear-gradient(100deg,var(--bone) 0%,var(--bone) 38%,var(--glint) 50%,var(--bone) 62%,var(--bone) 100%);
+.name{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Helvetica,Arial,sans-serif;font-weight:600;margin:0;font-size:clamp(3.4rem,9.4vw,9rem);line-height:.96;letter-spacing:-.045em}
+.name span{display:block;padding-bottom:.04em;background:linear-gradient(100deg,var(--bone) 0%,var(--bone) 38%,var(--glint) 50%,var(--bone) 62%,var(--bone) 100%);
   background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;
   animation:rise 1.4s var(--ease) both,rake 9s ease-in-out 1.6s infinite}
-.name span:nth-child(2){font-style:italic;padding-left:.42em;animation-delay:.14s,2.2s}
+.name span:nth-child(2){animation-delay:.14s,2.2s}
 @keyframes rise{from{opacity:0;transform:translateY(.28em);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
 @keyframes rake{0%,100%{background-position:100% 0}50%{background-position:0 0}}
 .credit{font-family:var(--f-display);font-style:italic;font-size:clamp(1.9rem,4vw,3.4rem);line-height:1.1;margin:clamp(14px,2.4vh,26px) 0 0;padding-left:.1em;display:flex;align-items:baseline;gap:.32em;animation:rise 1.4s var(--ease) .35s both}
