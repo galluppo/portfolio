@@ -58,7 +58,7 @@ nav.beats button[aria-pressed=true]{font-weight:700;border-bottom-color:var(--in
 <header>
 <div class="wrap">
 <div class="mast">
-<div class="mleft"><span class="date" id="today">Saturday, December 19, 2026</span><b><a href="#curve" style="color:inherit">Where we are on the curve</a> · chips, cyber and the AI pause</b></div>
+<div class="mleft"><span class="date" id="today">Saturday, December 19, 2026</span><b><a href="#curve" style="color:inherit">Where we are on the curve</a> · <a href="#flywheel" style="color:inherit">How we report</a></b></div>
 <a class="logo" href="#top" aria-label="Meridian home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 32V10l13 14 13-14v22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20 2v36" stroke="var(--live)" stroke-width="2.2"/></svg>Meridian</a>
 <div class="mright"><span class="onair"><span class="dot"></span><span id="onair">Live now</span></span>
 <button class="join" id="join">Become a member</button></div>
@@ -207,6 +207,26 @@ nav.beats button[aria-pressed=true]{font-weight:700;border-bottom-color:var(--in
 <div><h3>Our own forecasts are scored</h3><p>Meridian publishes its predictions and grades them on the same public ledger.</p></div>
 <div><h3>Unknowns stay visible</h3><p>Every segment ends with what we don’t know, and what would change our labels.</p></div>
 </div>
+</div>
+</section>
+<style>
+.fly{scroll-margin-top:110px;padding-block:36px 40px;border-bottom:3px double var(--ink)}
+.wheel{display:block;width:100%;max-width:900px;margin:0 auto;height:auto;font-family:"Libre Franklin",sans-serif}
+.wheel text{font-size:12.5px;text-anchor:middle;fill:var(--soft)}.wheel .nm{font-size:15px;font-weight:700;fill:var(--ink)}
+.wheel .bx{fill:var(--panel)}.wheel .on{fill:var(--bg);stroke:var(--live);stroke-width:2}.wheel .hub{fill:var(--ink)}.wheel .ht text{fill:var(--bg)}
+.wheel .ar{fill:none;stroke:var(--mute);stroke-width:1.25;marker-end:url(#wa)}.wheel .rd{fill:none;stroke:var(--live);stroke-width:3}.wheel .st{text-anchor:start}
+.wlist{display:none;margin:0;padding-left:22px}.wlist li{margin:0 0 10px}
+.fly .ft{margin:24px 0 0;font-size:15px;color:var(--soft)}.fly .ft a{color:var(--blue);font-weight:600}
+@media(max-width:700px){.wheel{display:none}.wlist{display:block}}
+</style>
+<section class="fly" id="flywheel" aria-labelledby="flyh">
+<div class="wrap">
+<div class="thesis">
+<h2 id="flyh">Every interview starts the next one</h2>
+<p>We interview the people writing the AI papers, then put the same questions to an independent expert. The questions still open pick the next guest.</p>
+</div>
+<svg class="wheel" viewBox="0 0 760 428" role="img" aria-label="The flywheel: interview, label, share, correct, cite and fund run in a circle around the claim ledger. Evidence goes in and open questions come out."><defs><marker id="wa" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" style="fill:var(--mute)"/></marker></defs><path class="ar" d="M480 48Q628 48 628 101"/><path class="ar" d="M628 180V259"/><path class="ar" d="M628 338Q628 382 483 382"/><path class="ar" d="M280 382Q132 382 132 341"/><path class="ar" d="M132 262V183"/><path class="ar" d="M132 104Q132 48 277 48"/><path class="rd" d="M380 344V282M380 166V96"/><path style="fill:var(--live)" d="M374 284h12l-6-12zM374 100h12l-6-12z"/><rect class="hub" x="280" y="166" width="200" height="106"/><g class="ht"><text class="nm" x="380" y="192">The claim ledger</text><text x="380" y="214">What holds up</text><text x="380" y="232">Who claims what</text><text x="380" y="250">What nobody knows yet</text></g><text class="st" x="392" y="314">evidence in</text><text class="st" x="392" y="132">open questions out</text><rect class="on" x="280" y="10" width="200" height="76"/><text class="nm" x="380" y="35">1. Interview</text><text x="380" y="55">The people writing the</text><text x="380" y="71">papers explain their work</text><rect class="bx" x="528" y="104" width="200" height="76"/><text class="nm" x="628" y="129">2. Label</text><text x="628" y="149">Each claim gets a name,</text><text x="628" y="165">a source and a status</text><rect class="bx" x="528" y="262" width="200" height="76"/><text class="nm" x="628" y="287">3. Share</text><text x="628" y="307">Clips draw people in; the</text><text x="628" y="323">newsletter keeps them</text><rect class="on" x="280" y="344" width="200" height="76"/><text class="nm" x="380" y="369">4. Correct</text><text x="380" y="389">Viewers and other experts</text><text x="380" y="405">respond; an editor decides</text><rect class="bx" x="32" y="262" width="200" height="76"/><text class="nm" x="132" y="287">5. Cite</text><text x="132" y="307">Newsrooms and policy</text><text x="132" y="323">staff use the ledger</text><rect class="bx" x="32" y="104" width="200" height="76"/><text class="nm" x="132" y="129">6. Fund</text><text x="132" y="149">Members, donors and data</text><text x="132" y="165">buyers pay for more</text></svg><ol class="wlist"><li><b>Interview</b> The people writing the papers explain their work.</li><li><b>Label</b> Each claim gets a name, a source and a status.</li><li><b>Share</b> Clips draw people in; the newsletter keeps them.</li><li><b>Correct</b> Viewers and other experts respond; an editor decides.</li><li><b>Cite</b> Newsrooms and policy staff use the ledger.</li><li><b>Fund</b> Members, donors and data buyers pay for more.</li></ol>
+<p class="ft">Repeating a claim doesn’t prove it: five interviews about one paper still count as one source. <a href="/meridian/project/#flywheel">See the full plan</a></p>
 </div>
 </section>
 
