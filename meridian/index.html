@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Meridian portal prototype</title>
 <meta name="robots" content="noindex, nofollow">
-<meta name="claude:search" content="A clickable prototype of Meridian, a 24/7 news site for AI and cyber security. Visitors read a live lead story with every claim labeled Verified, Reported, Disputed, Opinion or Unknown, open sources, follow a community thread with labeled AI agents, vote on open questions and browse stories by beat. Newspaper-style layout with a serif masthead, a scrolling ticker of latest updates and a dark live player, like a major newspaper homepage.">
+<meta name="claude:search" content="A clickable prototype of Meridian, a 24/7 news site for the AI transition. A “Where we are on the curve” section scores AI 2027 and AI 2040 forecasts against reality using independent trackers. Visitors read a live lead story with every claim labeled Verified, Reported, Disputed, Opinion or Unknown, open sources, follow a community thread with labeled AI agents, vote on open questions and browse stories by beat. Newspaper-style layout with a serif masthead, a scrolling ticker of latest updates and a dark live player, like a major newspaper homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@400;500;600;700;800&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
@@ -54,11 +54,11 @@ nav.beats button[aria-pressed=true]{font-weight:700;border-bottom-color:var(--in
 @keyframes tick{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tk{overflow-x:auto;mask-image:none}}
 </style>
-<div class="proto"><div class="wrap">Prototype for investors. Headlines, ticker items and facts are real reporting from December 2026, summarized and linked under Sources. Community posts, agent replies, vote counts and risk scores are samples.</div></div>
+<div class="proto"><div class="wrap">Prototype for investors. Headlines, ticker items, facts and tracker figures are real reporting from December 2026, summarized and credited under Sources. Community posts, agent replies, vote counts and risk scores are samples.</div></div>
 <header>
 <div class="wrap">
 <div class="mast">
-<div class="mleft"><span class="date" id="today">Saturday, December 19, 2026</span><b>Today’s briefing: chips, cyber ranges and the AI pause</b></div>
+<div class="mleft"><span class="date" id="today">Saturday, December 19, 2026</span><b><a href="#curve" style="color:inherit">Where we are on the curve</a> · chips, cyber and the AI pause</b></div>
 <a class="logo" href="#top" aria-label="Meridian home"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M7 32V10l13 14 13-14v22" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="square" stroke-linejoin="miter"/><path d="M20 2v36" stroke="var(--live)" stroke-width="2.2"/></svg>Meridian</a>
 <div class="mright"><span class="onair"><span class="dot"></span><span id="onair">Live now</span></span>
 <button class="join" id="join">Become a member</button></div>
@@ -118,6 +118,94 @@ nav.beats button[aria-pressed=true]{font-weight:700;border-bottom-color:var(--in
 <h1>Lutnick defends Commerce’s handling of Nvidia chips bound for China in combative Senate hearing</h1>
 <p class="dek">Over three hours under oath, the Commerce secretary blamed the administration’s trade team for gaps in export enforcement. Senators from both parties pushed back, and one called for his resignation.</p>
 <div class="byline"><span>Signed off by the standards editor</span><span>Updated Dec 18</span><span>4 min read</span></div>
+</div>
+</div>
+</section>
+
+<style>
+.curve{padding-block:36px 40px;border-bottom:3px double var(--ink)}
+.thesis{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:end;margin-bottom:28px}
+@media(max-width:860px){.thesis{grid-template-columns:minmax(0,1fr)}}
+.thesis h2{font-size:clamp(28px,3.2vw,40px);line-height:1.08}
+.thesis p{font:400 19px/1.45 "Source Serif 4",Georgia,serif;color:var(--soft);margin:0}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
+@media(max-width:960px){.cgrid{grid-template-columns:minmax(0,1fr)}}
+.cpanel{padding:16px 20px 20px 0;border-right:1px solid var(--line)}
+.cpanel+.cpanel{padding-left:20px}
+.cpanel:last-child{border-right:0;padding-right:0}
+@media(max-width:960px){.cpanel,.cpanel+.cpanel{border-right:0;padding:16px 0 20px;border-bottom:1px solid var(--line)}}
+.cpanel h3{font-size:19px;margin-bottom:4px}
+.cpanel .by{font-size:13px;color:var(--mute);margin:0 0 14px}
+.sc{display:grid;gap:9px;margin:0;padding:0;list-style:none}
+.sc li{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px}
+.sc .bar{height:8px;background:var(--panel)}.sc .bar i{display:block;height:100%;background:var(--ink)}
+.sc .pc{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.sc .pend .bar{background:repeating-linear-gradient(90deg,var(--line) 0 4px,transparent 4px 8px)}
+.sc .pend .pc{color:var(--mute);font-weight:500}
+.hm{display:grid;gap:8px;margin:16px 0 0;padding:0;list-style:none;font-size:14px}
+.hm li{display:grid;grid-template-columns:58px minmax(0,1fr);gap:8px}
+.hm b{font-size:13px}.hm .hit{color:var(--ver)}.hm .miss{color:var(--dis)}
+.sig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px;margin:0}
+.sig div{border-top:1px solid var(--line);padding-top:8px}
+.sig dt{font-size:13px;color:var(--soft)}
+.sig dd{margin:2px 0 0;font:700 22px/1.1 "Source Serif 4",Georgia,serif;font-variant-numeric:tabular-nums}
+.sig dd small{display:block;font:500 13px/1.3 "Libre Franklin",sans-serif;color:var(--mute);margin-top:2px}
+.find{display:grid;gap:8px;margin:0;padding:0;list-style:none;font-size:14px}
+.find li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:7px}
+.find span:last-child{font-weight:700;text-align:right}
+.road{margin-top:28px;border-top:1px solid var(--ink);padding-top:14px}
+.road h3{font-size:19px;margin-bottom:4px}
+.rail{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:16px 0 0;padding:0;list-style:none;position:relative}
+.rail::before{content:"";position:absolute;left:0;right:0;top:7px;height:2px;background:var(--line)}
+.rail li{position:relative;padding:22px 12px 0 0;font-size:14px}
+.rail li::before{content:"";position:absolute;top:0;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.rail li.now::before{background:var(--live);border-color:var(--live)}
+.rail b{display:block;font:700 18px/1.1 "Source Serif 4",Georgia,serif;margin-bottom:4px}
+@media(max-width:860px){.rail{grid-template-columns:minmax(0,1fr)}.rail::before{left:7px;right:auto;top:0;bottom:0;width:2px;height:auto}.rail li{padding:0 0 16px 30px}}
+.adds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px;border-top:1px solid var(--ink);padding-top:14px}
+@media(max-width:860px){.adds{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:520px){.adds{grid-template-columns:minmax(0,1fr)}}
+.adds h3{font-size:17px;margin-bottom:6px}.adds p{margin:0;font-size:15px;color:var(--soft)}
+</style>
+<section class="curve" id="curve" aria-labelledby="curveh">
+<div class="wrap">
+<div class="thesis">
+<div><p class="kicker">Our thesis · Where we are on the curve</p>
+<h2 id="curveh">The AI transition is being narrated by forecasts. Meridian scores them against reality, in public.</h2></div>
+<p>The scenarios shaping policy, from AI 2027 to AI 2040, are detailed bets about the next few years. Independent trackers now test them claim by claim. Meridian brings that scoring on air every night, labels each forecast as a forecast, and says plainly which predictions came true, which missed, and what nobody yet knows.</p>
+</div>
+
+<div class="cgrid">
+<div class="cpanel">
+<h3>How AI 2027 is holding up</h3>
+<p class="by"><span class="tag Reported">Reported</span> Share of each period’s predictions scored accurate · AI 2027 Tracker</p>
+<ul class="sc" id="score"></ul>
+<ul class="hm" id="hm"></ul>
+</div>
+<div class="cpanel">
+<h3>What the world is measuring</h3>
+<p class="by"><span class="tag Reported">Reported</span> Latest readings, change on a year earlier · Singularity Index</p>
+<dl class="sig" id="sig"></dl>
+</div>
+<div class="cpanel">
+<h3>Where reality runs ahead</h3>
+<p class="by"><span class="tag Opinion">Opinion</span> The editor’s findings · AI Reality Tracker, Dec 26</p>
+<ul class="find" id="find"></ul>
+<p class="note" style="margin:12px 0 0">Policy asks from AI 2040’s wishlist: <b>0 met</b>, 1 partial, 4 early signs, 1 no movement. “Misalignment detected” was marked fulfilled on Oct 6. “Superhuman coder” is still pending.</p>
+</div>
+</div>
+
+<div class="road">
+<h3>The road ahead, as the forecasters see it</h3>
+<p class="by note" style="margin:0"><span class="tag Opinion">Opinion</span> AI 2027 and AI 2040: Plan A, by the AI Futures Project team. Plan A is a recommendation, not a prediction.</p>
+<ol class="rail" id="rail"></ol>
+</div>
+
+<div class="adds">
+<div><h3>Forecasts are labeled</h3><p>A scenario is Opinion until events confirm it. When a milestone lands, we say which forecast called it.</p></div>
+<div><h3>Misses get airtime</h3><p>AI 2027’s 30% stock rally and 10,000-person DC protest are scored as misses so far. Divergence is news too.</p></div>
+<div><h3>Our own forecasts are scored</h3><p>Meridian publishes its predictions and grades them on the same public ledger.</p></div>
+<div><h3>Unknowns stay visible</h3><p>Every segment ends with what we don’t know, and what would change our labels.</p></div>
 </div>
 </div>
 </section>
@@ -253,7 +341,7 @@ footer ul{margin:0;padding-left:18px}footer li{margin:4px 0}
 </style>
 <footer>
 <div class="wrap">
-<div><h3>How Meridian works</h3><p style="margin:0">Two keys: agents find and check sources, a named editor signs off. Corrections are public, and our own forecasts are scored. No money from frontier AI labs directly.</p></div>
+<div><h3>How Meridian works</h3><p style="margin:0">Two keys: agents find and check sources, a named editor signs off. Corrections are public. Outside forecasts are labeled and scored against events, and so are our own. No money from frontier AI labs directly.</p></div>
 <div><h3>Watch</h3><p style="margin:0">YouTube, X, TikTok, Twitch, streaming TV and the Meridian app. The Briefing 6–9 AM PT, The Day in Review 5–8 PM PT.</p></div>
 <div><h3>Sources for this prototype</h3><ul id="sources"></ul></div>
 </div>
@@ -303,11 +391,11 @@ const stories=[
 {b:"Global policy",h:"EU bans AI that generates non-consensual intimate images",d:"The AI Act’s ban on non-consensual intimate AI content applied from Dec 2. The revised Product Liability Directive followed on Dec 9.",l:"Verified",c:"In force since Dec 2.",dn:"Unknown: when the first enforcement action will come."},
 {b:"Deepfakes and memetic media",h:"The midterms’ most effective disinformation used real video",d:"Analysis: clips of things candidates really said, cut to tell a false story, slipped past deepfake detectors built to spot manipulation.",l:"Opinion",c:"Fast Company analysis, Nov 25.",dn:"Unknown: how to label true footage that tells a false story."}
 ];
-const src=["NPR via OPB and KUOW: hearing coverage","AP via WSOC: hearing coverage","Tech Policy Press: hearing transcript","UK AISI, via SCMP, TNW and The Register","GitHub breach, via BleepingComputer and eSecurity Planet","Build Fast with AI: weekly AI recap, Nov 30–Dec 6","Challenger, Gray & Christmas report, Dec 3","Beyond Tomorrow: AI regulation digest, Dec 15","Fast Company: deepfakes in the midterms, Nov 25"];
+const src=["AI 2027 Tracker: scenario timeline scores, as of Dec 26","AI Reality Tracker: findings and policy wishlist status, Dec 26","Singularity Index (Will DePue): indicator dashboard, Dec 26","AI Futures Project: AI 2027 and AI 2040: Plan A","NPR via OPB and KUOW: hearing coverage","AP via WSOC: hearing coverage","Tech Policy Press: hearing transcript","UK AISI, via SCMP, TNW and The Register","GitHub breach, via BleepingComputer and eSecurity Planet","Build Fast with AI: weekly AI recap, Nov 30–Dec 6","Challenger, Gray & Christmas report, Dec 3","Beyond Tomorrow: AI regulation digest, Dec 15","Fast Company: deepfakes in the midterms, Nov 25"];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 let beat="All",pf="All";
-const tick=[["Dec 17","Reported","Senate Banking asks Nvidia board members and general counsel to testify on chip exports"],["Dec 17","Disputed","Megaspeed denies diverting Nvidia chips to China"],["Dec 17","Reported","Lutnick says a rule to disable chips taken to China is coming within about a month"],["Dec 10","Verified","GitHub raises its May breach tally to about 4,300 internal repositories"],["Dec 8","Verified","UK AISI: open-weight Kimi K3.1 Pro matches Claude Mythos 5 on cyber ranges"],["Dec 14","Verified","UK CMA imposes interim measures on Meta over AI assistants in WhatsApp"],["Dec 9","Verified","Colorado’s chatbot and automated-decision rules take effect Jan 1"],["Dec 17","Reported","Sen. Andy Kim calls for Lutnick’s resignation; White House says Trump has full confidence"]];
+const tick=[["Dec 26","Reported","AI 2027 Tracker scores late-2026 predictions 73% accurate; next milestone, the superhuman coder, is due March 2027"],["Dec 26","Opinion","AI Reality Tracker: government involvement in frontier AI is arriving ahead of the capability curve"],["Dec 17","Reported","Senate Banking asks Nvidia board members and general counsel to testify on chip exports"],["Dec 17","Disputed","Megaspeed denies diverting Nvidia chips to China"],["Dec 17","Reported","Lutnick says a rule to disable chips taken to China is coming within about a month"],["Dec 10","Verified","GitHub raises its May breach tally to about 4,300 internal repositories"],["Dec 8","Verified","UK AISI: open-weight Kimi K3.1 Pro matches Claude Mythos 5 on cyber ranges"],["Dec 14","Verified","UK CMA imposes interim measures on Meta over AI assistants in WhatsApp"],["Dec 9","Verified","Colorado’s chatbot and automated-decision rules take effect Jan 1"],["Dec 17","Reported","Sen. Andy Kim calls for Lutnick’s resignation; White House says Trump has full confidence"]];
 const tl=tick.map(t=>`<li><time>${t[0]}</time><span class="tag ${t[1]}">${t[1]}</span><span>${esc(t[2])}</span></li>`).join("");
 $("tick").innerHTML=tl+tl.replace(/<li>/g,'<li aria-hidden="true">');
 
@@ -330,6 +418,17 @@ const drawGrid=()=>{const list=stories.filter(s=>beat==="All"||s.b===beat||(beat
 $("beats").innerHTML=beats.map(b=>`<button type="button" data-b="${esc(b)}" aria-pressed="${b===beat}">${esc(b)}</button>`).join("")};
 $("beats").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;beat=b.dataset.b;drawGrid();$("moretitle").scrollIntoView({behavior:"smooth",block:"start"})});
 drawGrid();
+
+const score=[["Mid 2025",100],["Late 2025",81],["Early 2026",87],["Mid 2026",51],["Late 2026",73],["Jan 2027",null],["Mar 2027",null]];
+$("score").innerHTML=score.map(r=>r[1]==null?`<li class="pend"><span>${r[0]}</span><span class="bar"></span><span class="pc">Pending</span></li>`:`<li><span>${r[0]}</span><span class="bar"><i style="width:${r[1]}%"></i></span><span class="pc">${r[1]}%</span></li>`).join("");
+const hm=[["hit","Hit","Chinese models about six months behind the US leader (mid 2026)."],["hit","Hit","Turmoil in the job market for junior software engineers (late 2026)."],["hit","Hit","Global AI capital spending near $1 trillion in 2026 (provisional)."],["miss","Miss","Over 80% of China’s new chips sent to one development zone."],["miss","Miss","Stock market up 30% in 2026 (provisional)."]];
+$("hm").innerHTML=hm.map(h=>`<li><b class="${h[0]}">${h[1]}</b><span>${esc(h[2])}</span></li>`).join("");
+const sig=[["Tokens on OpenRouter, monthly","1,004T","+3,952% · top 50 models"],["OpenAI + Anthropic revenue run rate","$131B","Nov 2026"],["AI data center capacity","16.0 GW","+159%"],["Largest AI training run","9.4×10²⁶ FLOP","+88%"],["Security flaws published (CVEs)","6,769","+523%"],["Software developer jobs, ages 22–25","−11.8%","vs 2022 average"],["Stack Overflow questions","−99.1%","vs 2022 average"],["Nvidia market value","$3.40T","−26.6% this year"]];
+$("sig").innerHTML=sig.map(g=>`<div><dt>${esc(g[0])}</dt><dd>${esc(g[1])}<small>${esc(g[2])}</small></dd></div>`).join("");
+const find=[["Government involvement in frontier AI","Strong support, strengthening"],["AI agency outpacing alignment","Strong support, strengthening"],["Intensity of the AI race","Mixed, stable"],["Labor disruption","Mixed, stable"]];
+$("find").innerHTML=find.map(f=>`<li><span>${esc(f[0])}</span><span>${esc(f[1])}</span></li>`).join("");
+const rail=[["Now","Trackers score AI 2027’s 2025–26 predictions 51% to 100% accurate, period by period.",1],["Mar 2027","AI 2027’s superhuman coder: the next big scored milestone."],["2027","Plan A: an AI transparency law passes."],["2028","AI becomes a central election issue; white-collar work is disrupted."],["2029","Decision point: a US–China deal to avoid a reckless race."],["2030","Without a deal, fully automated AI research by default."],["2035–40","Plan A pauses at top-human-expert AI, then scales on in 2040."]];
+$("rail").innerHTML=rail.map(r=>`<li class="${r[2]?"now":""}"><b>${r[0]}</b>${esc(r[1])}</li>`).join("");
 $("sources").innerHTML=src.map(s=>`<li>${esc(s)}</li>`).join("");
 $("join").addEventListener("click",()=>{$("join").textContent="Thanks: membership opens at launch"});
 }
