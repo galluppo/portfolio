@@ -376,6 +376,8 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 .tenets h4{font-size:1.2rem;line-height:1.2}
 .numbers .big{font-size:clamp(2.6rem,3.8vw,3.6rem)}
 .viz .strong{font-weight:600;font-size:16px}
+.mgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.mcell{text-decoration:none;color:inherit}.mcell .mono{color:var(--amber)}
+@media (max-width:900px){.mgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media (max-width:600px){.mgrid{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -400,7 +402,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
       <a class="mark" href="#top" aria-label="Michael Galluppo, home">M<em>G</em></a>
       <div class="topright">
         <nav class="nav mono" aria-label="Sections">
-          <a href="#timeline-s">Timeline</a><a href="#highlights">Highlights</a><a href="#reading">Reading</a><a href="#contact">Contact</a>
+          <a href="#timeline-s">Timeline</a><a href="#highlights">Highlights</a><a href="#meridian">Meridian</a><a href="#reading">Reading</a><a href="#contact">Contact</a>
         </nav>
         <div class="mode mono" role="group" aria-label="Lighting">
           <button type="button" id="modeSun" aria-pressed="true" title="Sun mode: golden hour">
@@ -735,6 +737,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
 </section>
 
 <!-- ============ CONTACT ============ -->
+<!-- ============ MERIDIAN ============ -->
+<section id="meridian">
+  <div class="wrap">
+    <div class="shead"><p class="mono">In development · Meridian</p><h2>A 24/7 newsroom for AI, <em>built to be checked.</em></h2></div>
+    <div class="mgrid"><a class="cell mcell" href="/meridian/project/#why"><span class="mono">Why</span><h3>Why, and why now</h3><p>Knowing what’s true in a time of great change.</p></a><a class="cell mcell" href="/meridian/project/#deck"><span class="mono">Pitch</span><h3>The concept</h3><p>Meridian in ten slides.</p></a><a class="cell mcell" href="/meridian/project/#money"><span class="mono">Funding</span><h3>Structure and money</h3><p>Who controls it and who pays.</p></a><a class="cell mcell" href="/meridian/project/#reporting"><span class="mono">Reporting</span><h3>The rubric</h3><p>Labels, gates and the audience feedback loop.</p></a><a class="cell mcell" href="/meridian/project/#reach"><span class="mono">Reach</span><h3>Distribution</h3><p>How we grow if AI takes off.</p></a><a class="cell mcell" href="/meridian"><span class="mono">Prototype</span><h3>The portal</h3><p>A working mock of the news site.</p></a></div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <article class="cell" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:28px 60px;align-items:end">
